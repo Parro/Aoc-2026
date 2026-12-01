@@ -20,7 +20,11 @@ async function execute() {
     const inputFileName = `./data/day-${dayToSolve}/input.txt`;
     const input = await fs.readFile(inputFileName);
 
-    const { main } = await import(`./day-${dayToSolve}/${stepToSolve}.js`);
+    const stepMap: Record<string, string> = { '1': 'first', '2': 'second' };
+
+    const { main } = await import(
+      `./day-${dayToSolve}/${stepMap[stepToSolve]}.js`
+    );
 
     const output = main(input.toString());
 
