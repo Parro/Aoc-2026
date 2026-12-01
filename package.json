@@ -7,7 +7,7 @@
     "eslint": "eslint src/**",
     "lint": "prettier . --write && eslint src/**",
     "prettier": "prettier . --write",
-    "test": "node --test",
+    "test": "node --test \"dist/**/*.test.js\"",
     "watch-ts": "tsc -w",
     "execute": "node ./dist/execute.js"
   },
